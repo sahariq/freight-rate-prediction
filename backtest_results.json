@@ -1,0 +1,316 @@
+{
+  "bad_prices": 677,
+  "average": {
+    "Price per mile": {
+      "mape_good": 8.33,
+      "mae_good": 168.22,
+      "mape_all": 10.46,
+      "mae_all": 220.7,
+      "rmse_all": 667.84
+    },
+    "Trees without quote_signal": {
+      "mape_good": 3.32,
+      "mae_good": 79.64,
+      "mape_all": 5.52,
+      "mae_all": 133.37,
+      "rmse_all": 643.42
+    },
+    "Trees with quote_signal": {
+      "mape_good": 3.0,
+      "mae_good": 68.52,
+      "mape_all": 5.2,
+      "mae_all": 122.25,
+      "rmse_all": 637.48
+    },
+    "Linear only": {
+      "mape_good": 1.84,
+      "mae_good": 43.87,
+      "mape_all": 4.12,
+      "mae_all": 98.01,
+      "rmse_all": 631.39
+    },
+    "Linear plus trees (chosen)": {
+      "mape_good": 1.54,
+      "mae_good": 36.93,
+      "mape_all": 3.83,
+      "mae_all": 91.14,
+      "rmse_all": 630.47
+    }
+  },
+  "folds": [
+    {
+      "model": "Price per mile",
+      "test_months": "5 and 6",
+      "mape_good": 8.939,
+      "mae_good": 153.752,
+      "mape_all": 11.011,
+      "mae_all": 206.184,
+      "rmse_all": 654.18
+    },
+    {
+      "model": "Trees without quote_signal",
+      "test_months": "5 and 6",
+      "mape_good": 2.469,
+      "mae_good": 59.835,
+      "mape_all": 4.717,
+      "mae_all": 113.527,
+      "rmse_all": 636.1
+    },
+    {
+      "model": "Trees with quote_signal",
+      "test_months": "5 and 6",
+      "mape_good": 1.808,
+      "mae_good": 49.091,
+      "mape_all": 4.071,
+      "mae_all": 102.603,
+      "rmse_all": 630.468
+    },
+    {
+      "model": "Linear only",
+      "test_months": "5 and 6",
+      "mape_good": 1.852,
+      "mae_good": 45.863,
+      "mape_all": 4.126,
+      "mae_all": 99.54,
+      "rmse_all": 629.406
+    },
+    {
+      "model": "Linear plus trees (chosen)",
+      "test_months": "5 and 6",
+      "mape_good": 1.567,
+      "mae_good": 39.226,
+      "mape_all": 3.842,
+      "mae_all": 93.01,
+      "rmse_all": 629.356
+    },
+    {
+      "model": "Price per mile",
+      "test_months": "6 and 7",
+      "mape_good": 8.497,
+      "mae_good": 153.301,
+      "mape_all": 10.414,
+      "mae_all": 210.256,
+      "rmse_all": 688.417
+    },
+    {
+      "model": "Trees without quote_signal",
+      "test_months": "6 and 7",
+      "mape_good": 2.481,
+      "mae_good": 60.62,
+      "mape_all": 4.513,
+      "mae_all": 118.792,
+      "rmse_all": 669.871
+    },
+    {
+      "model": "Trees with quote_signal",
+      "test_months": "6 and 7",
+      "mape_good": 2.373,
+      "mae_good": 60.575,
+      "mape_all": 4.405,
+      "mae_all": 118.432,
+      "rmse_all": 666.212
+    },
+    {
+      "model": "Linear only",
+      "test_months": "6 and 7",
+      "mape_good": 1.782,
+      "mae_good": 43.526,
+      "mape_all": 3.848,
+      "mae_all": 101.696,
+      "rmse_all": 662.502
+    },
+    {
+      "model": "Linear plus trees (chosen)",
+      "test_months": "6 and 7",
+      "mape_good": 1.497,
+      "mae_good": 36.764,
+      "mape_all": 3.565,
+      "mae_all": 95.029,
+      "rmse_all": 662.111
+    },
+    {
+      "model": "Price per mile",
+      "test_months": "7 and 8",
+      "mape_good": 7.959,
+      "mae_good": 172.326,
+      "mape_all": 10.106,
+      "mae_all": 222.731,
+      "rmse_all": 662.875
+    },
+    {
+      "model": "Trees without quote_signal",
+      "test_months": "7 and 8",
+      "mape_good": 2.316,
+      "mae_good": 54.355,
+      "mape_all": 4.545,
+      "mae_all": 106.349,
+      "rmse_all": 625.006
+    },
+    {
+      "model": "Trees with quote_signal",
+      "test_months": "7 and 8",
+      "mape_good": 3.8,
+      "mae_good": 73.632,
+      "mape_all": 5.973,
+      "mae_all": 125.301,
+      "rmse_all": 628.037
+    },
+    {
+      "model": "Linear only",
+      "test_months": "7 and 8",
+      "mape_good": 1.874,
+      "mae_good": 44.118,
+      "mape_all": 4.171,
+      "mae_all": 96.236,
+      "rmse_all": 619.845
+    },
+    {
+      "model": "Linear plus trees (chosen)",
+      "test_months": "7 and 8",
+      "mape_good": 1.572,
+      "mae_good": 37.057,
+      "mape_all": 3.874,
+      "mae_all": 89.24,
+      "rmse_all": 618.667
+    },
+    {
+      "model": "Price per mile",
+      "test_months": "8 and 9",
+      "mape_good": 8.15,
+      "mae_good": 186.63,
+      "mape_all": 10.279,
+      "mae_all": 235.209,
+      "rmse_all": 663.046
+    },
+    {
+      "model": "Trees without quote_signal",
+      "test_months": "8 and 9",
+      "mape_good": 4.385,
+      "mae_good": 104.68,
+      "mape_all": 6.505,
+      "mae_all": 154.56,
+      "rmse_all": 633.245
+    },
+    {
+      "model": "Trees with quote_signal",
+      "test_months": "8 and 9",
+      "mape_good": 3.715,
+      "mae_good": 77.562,
+      "mape_all": 5.858,
+      "mae_all": 127.709,
+      "rmse_all": 621.024
+    },
+    {
+      "model": "Linear only",
+      "test_months": "8 and 9",
+      "mape_good": 1.765,
+      "mae_good": 41.177,
+      "mape_all": 4.017,
+      "mae_all": 91.909,
+      "rmse_all": 613.554
+    },
+    {
+      "model": "Linear plus trees (chosen)",
+      "test_months": "8 and 9",
+      "mape_good": 1.445,
+      "mae_good": 33.759,
+      "mape_all": 3.699,
+      "mae_all": 84.539,
+      "rmse_all": 612.131
+    },
+    {
+      "model": "Price per mile",
+      "test_months": "9 and 10",
+      "mape_good": 8.091,
+      "mae_good": 175.104,
+      "mape_all": 10.487,
+      "mae_all": 229.097,
+      "rmse_all": 670.66
+    },
+    {
+      "model": "Trees without quote_signal",
+      "test_months": "9 and 10",
+      "mape_good": 4.961,
+      "mae_good": 118.713,
+      "mape_all": 7.329,
+      "mae_all": 173.646,
+      "rmse_all": 652.872
+    },
+    {
+      "model": "Trees with quote_signal",
+      "test_months": "9 and 10",
+      "mape_good": 3.284,
+      "mae_good": 81.762,
+      "mape_all": 5.71,
+      "mae_all": 137.212,
+      "rmse_all": 641.643
+    },
+    {
+      "model": "Linear only",
+      "test_months": "9 and 10",
+      "mape_good": 1.921,
+      "mae_good": 44.663,
+      "mape_all": 4.44,
+      "mae_all": 100.665,
+      "rmse_all": 631.654
+    },
+    {
+      "model": "Linear plus trees (chosen)",
+      "test_months": "9 and 10",
+      "mape_good": 1.631,
+      "mae_good": 37.829,
+      "mape_all": 4.149,
+      "mae_all": 93.892,
+      "rmse_all": 630.091
+    }
+  ],
+  "feature_tests": {
+    "chosen": {
+      "5": 1.42,
+      "6": 1.606,
+      "7": 1.468,
+      "8": 1.326,
+      "9": 1.578,
+      "10": 1.615
+    },
+    "with quote_signal": {
+      "5": 1.341,
+      "6": 1.482,
+      "7": 1.351,
+      "8": 1.612,
+      "9": 1.414,
+      "10": 1.611
+    },
+    "without quarter_end": {
+      "5": 1.438,
+      "6": 2.029,
+      "7": 4.355,
+      "8": 1.409,
+      "9": 2.672,
+      "10": 1.36
+    },
+    "without days": {
+      "5": 1.447,
+      "6": 1.756,
+      "7": 2.002,
+      "8": 3.048,
+      "9": 3.705,
+      "10": 4.017
+    },
+    "without market_index": {
+      "5": 1.421,
+      "6": 1.789,
+      "7": 4.073,
+      "8": 6.532,
+      "9": 5.955,
+      "10": 1.946
+    }
+  },
+  "new_cities": {
+    "mape_good": 1.747232803976134,
+    "mae_good": 40.52452483351314,
+    "mape_all": 4.249895117197815,
+    "mae_all": 95.54221458483575,
+    "rmse_all": 616.9496922543502
+  }
+}

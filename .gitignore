@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+# Spotter's data stays out of the repository
+data/train_test.csv
+data/validation.csv
+data/validation_predictions_template.csv
+# Local notes
+LOOM-SCRIPT.md
