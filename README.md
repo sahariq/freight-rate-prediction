@@ -4,6 +4,8 @@ Predicts the posted rate of 12,000 truck loads in November and December 2025, af
 
 On months the model has not seen, the average error is about **1.5%** on normally priced loads. A plain price per mile for each truck type is off by 8.3%. The full write-up is in [report.pdf](report.pdf).
 
+**Try it live:** https://freight-rate-prediction-omega.vercel.app prices any load for November or December in the browser, with no setup. `export_web.py` saves the trained model for that page (`web/`).
+
 ## Run it
 
 You need Python 3.12 or newer and [uv](https://docs.astral.sh/uv/).

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freight rate prediction</title>
+<meta name="description" content="Price a truck load for November or December 2025. Trained on 48,000 loads, about 1.5% off on months it has not seen.">
+<style>
+  :root {
+    --bg: #f6f5f1; --card: #ffffff; --ink: #1b1d1f; --muted: #5d6267; --line: #e3e1da;
+    --accent: #1f5f8b; --accent-soft: #e6eef4; --warm: #b4532a;
+    --radius: 10px;
+    font-family: ui-sans-serif, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.5; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 40px 0 8px; }
+  header .top { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+  h2 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 6px 0 0; max-width: 680px; }
+  nav a { color: var(--accent); text-decoration: none; margin-left: 18px; font-weight: 600; font-size: 15px; }
+  nav a:hover { text-decoration: underline; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 28px 0 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .stat b { display: block; font-size: 26px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  section { margin: 28px 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .tool { display: grid; grid-template-columns: 320px 1fr; gap: 22px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin: 12px 0 4px; }
+  label:first-child { margin-top: 0; }
+  select, input { width: 100%; font: inherit; font-size: 15px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); }
+  select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; min-height: 18px; }
+  .price { font-size: 44px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; margin: 0; }
+  .price-meta { color: var(--muted); margin: 2px 0 14px; font-variant-numeric: tabular-nums; }
+  .chart-title { font-weight: 600; margin: 0 0 6px; font-size: 15px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .axis text { fill: var(--muted); font-size: 11px; }
+  .grid line { stroke: var(--line); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 6px; white-space: nowrap; transform: translate(-50%, -120%); opacity: 0; transition: opacity 120ms ease-out; font-variant-numeric: tabular-nums; }
+  .chart-box { position: relative; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); font-size: 15px; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  td.num, th.num { text-align: right; }
+  tr.chosen td { font-weight: 700; background: var(--accent-soft); }
+  .bar { display: inline-block; height: 8px; border-radius: 4px; background: var(--accent); vertical-align: middle; margin-left: 8px; }
+  tr:not(.chosen) .bar { background: #9db4c6; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .two img { width: 100%; border-radius: 8px; border: 1px solid var(--line); background: #fff; }
+  ol.steps { margin: 8px 0 0; padding-left: 20px; }
+  ol.steps li { margin: 6px 0; }
+  footer { color: var(--muted); font-size: 14px; padding: 24px 0 48px; }
+  a { color: var(--accent); }
+  @media (max-width: 860px) {
+    .tool, .two { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    nav a { margin: 0 18px 0 0; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <h1>Freight rate prediction</h1>
+    <nav>
+      <a href="#price">Price a load</a>
+      <a href="report.pdf">Report (PDF)</a>
+      <a href="https://github.com/sahariq/freight-rate-prediction">Code</a>
+    </nav>
+  </div>
+  <p class="sub">Predicts the posted rate of a truck load in November and December 2025. Trained on 48,000 loads from January to October. The model runs in your browser, so every price below is calculated live.</p>
+  <div class="stats">
+    <div class="stat"><b>1.5%</b><span>average error on months the model has not seen</span></div>
+    <div class="stat"><b>8.3%</b><span>error of a plain price per mile, for comparison</span></div>
+    <div class="stat"><b>1.75%</b><span>error on cities hidden from training</span></div>
+    <div class="stat"><b>12,000</b><span>loads predicted for November and December</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="price" class="card">
+    <div class="tool">
+      <form id="form" autocomplete="off">
+        <label for="pickup">Pickup city</label>
+        <select id="pickup"></select>
+        <label for="delivery">Delivery city</label>
+        <select id="delivery"></select>
+        <label for="distance">Distance (miles)</label>
+        <input id="distance" type="number" min="10" step="1">
+        <div class="hint" id="distance-hint"></div>
+        <div class="row2">
+          <div>
+            <label for="equipment">Truck</label>
+            <select id="equipment"><option>Dry Van</option><option>Reefer</option><option>Flatbed</option></select>
+          </div>
+          <div>
+            <label for="weight">Weight (lb)</label>
+            <input id="weight" type="number" min="1000" max="48000" step="500" value="32000">
+          </div>
+        </div>
+        <label for="date">Pickup date</label>
+        <select id="date"></select>
+      </form>
+      <div>
+        <p class="price" id="price-out">$0</p>
+        <p class="price-meta" id="price-meta"></p>
+        <p class="chart-title" id="chart-title">This lane, every day in November and December</p>
+        <div class="chart-box">
+          <svg id="chart" viewBox="0 0 640 260" role="img" aria-label="Predicted price per day for the chosen lane"></svg>
+          <div class="tip" id="tip"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>How it was tested</h2>
+    <p class="sub">Trained on the past and tested on the next two months, five times (May and June through September and October). Error is on normally priced loads.</p>
+    <table id="scores" style="margin-top:14px">
+      <thead><tr><th>Model</th><th class="num">Error</th><th class="num">Average miss</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>What the model does</h2>
+    <ol class="steps">
+      <li><b>Cleans the data.</b> Negative weights are flipped, missing weights and market values are filled. No load is dropped from the predictions.</li>
+      <li><b>Ignores wrong prices while training.</b> 677 loads cost more than double or less than half of similar loads, so the model does not learn from them.</li>
+      <li><b>A linear model handles time.</b> The market index, the slow rise over the year, the weekday and the climb of about 4% through the last month of each quarter. Trees cannot predict past the dates they saw, and every load to predict is later than the training data.</li>
+      <li><b>LightGBM corrects the lane.</b> Distance, weight, truck type and location.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Why quote_signal is left out</h2>
+    <p class="sub">It looks like the strongest column, but its link to the price keeps changing: it copies the price in five months, mirrors it in four, and means nothing in August. November and December look like August, where using it made the error worse (1.33% to 1.61%).</p>
+    <div class="two" style="margin-top:16px">
+      <img src="quote_signal.png" alt="quote_signal against price per mile, month by month" loading="lazy">
+      <img src="price_level.png" alt="Average price level by day, with the climb at the end of each quarter" loading="lazy">
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">Sahar Iqbal · <a href="https://github.com/sahariq/freight-rate-prediction">github.com/sahariq/freight-rate-prediction</a></footer>
+
+<script type="module">
+import { makeModel } from "./model.js";
+
+const SCORES = [
+  ["Price per mile", 8.33, 168.22],
+  ["Trees with quote_signal", 3.0, 68.52],
+  ["Trees without quote_signal", 3.32, 79.64],
+  ["Linear only", 1.84, 43.87],
+  ["Linear plus trees (chosen)", 1.54, 36.93],
+];
+const tbody = document.querySelector("#scores tbody");
+for (const [name, err, miss] of SCORES) {
+  const tr = document.createElement("tr");
+  if (name.includes("chosen")) tr.className = "chosen";
+  tr.innerHTML = `<td>${name}</td><td class="num">${err.toFixed(2)}%<span class="bar" style="width:${Math.round(err * 12)}px"></span></td><td class="num">$${Math.round(miss)}</td>`;
+  tbody.append(tr);
+}
+
+const m = await (await fetch("model.json")).json();
+const model = makeModel(m);
+const $ = (id) => document.getElementById(id);
+const money = (v) => "$" + Math.round(v).toLocaleString("en-US");
+const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+for (const id of ["pickup", "delivery"]) {
+  $(id).innerHTML = model.cities.map((c) => `<option>${c}</option>`).join("");
+}
+$("date").innerHTML = model.dates.map((d) => `<option value="${d}">${new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</option>`).join("");
+$("pickup").value = "Lexington";
+$("delivery").value = "Fort Wayne";
+$("date").value = "2025-12-15";
+
+function setDistance() {
+  const { miles } = model.distance($("pickup").value, $("delivery").value);
+  $("distance").value = Math.round(miles);
+  $("distance-hint").textContent = "Estimated road miles. Type the real distance if you know it.";
+}
+
+function load(date) {
+  return {
+    pickup: $("pickup").value,
+    delivery: $("delivery").value,
+    distance: Math.max(10, Number($("distance").value) || 10),
+    equipment: $("equipment").value,
+    weight: Number($("weight").value) || m.typical_weight,
+    date,
+  };
+}
+
+function render() {
+  const date = $("date").value;
+  const one = load(date);
+  const p = model.price(one);
+  $("price-out").textContent = money(p);
+  $("price-meta").textContent = `$${(p / one.distance).toFixed(2)} per mile · ${one.pickup} to ${one.delivery} · ${one.equipment}`;
+  drawChart(model.dates.map((d) => [d, model.price(load(d))]), date);
+}
+
+function drawChart(points, selected) {
+  const svg = $("chart");
+  const W = 640, H = 260, L = 52, R = 10, T = 12, B = 28;
+  const vals = points.map((p) => p[1]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.12 || 10;
+  lo -= pad; hi += pad;
+  const x = (i) => L + (i / (points.length - 1)) * (W - L - R);
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const ticks = 4;
+  let g = '<g class="grid axis">';
+  for (let k = 0; k <= ticks; k++) {
+    const v = lo + ((hi - lo) * k) / ticks;
+    g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${money(v)}</text>`;
+  }
+  points.forEach(([d], i) => {
+    if (d.endsWith("-01") || d.endsWith("-15")) g += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle">${fmtDate(d)}</text>`;
+  });
+  g += "</g>";
+  const path = points.map(([, v], i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("");
+  const si = points.findIndex(([d]) => d === selected);
+  svg.innerHTML = `${g}<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="${x(si)}" cy="${y(points[si][1])}" r="5" fill="var(--warm)" stroke="#fff" stroke-width="2"/>
+    <line id="hover-line" y1="${T}" y2="${H - B}" stroke="var(--muted)" stroke-dasharray="3 3" opacity="0"/>
+    <rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent" id="hit"/>`;
+  const tip = $("tip"), line = svg.querySelector("#hover-line");
+  const hit = svg.querySelector("#hit");
+  hit.addEventListener("mousemove", (e) => {
+    const box = svg.getBoundingClientRect();
+    const sx = ((e.clientX - box.left) / box.width) * W;
+    const i = Math.max(0, Math.min(points.length - 1, Math.round(((sx - L) / (W - L - R)) * (points.length - 1))));
+    line.setAttribute("x1", x(i)); line.setAttribute("x2", x(i)); line.setAttribute("opacity", 1);
+    tip.textContent = `${fmtDate(points[i][0])}: ${money(points[i][1])}`;
+    tip.style.left = (x(i) / W) * box.width + "px";
+    tip.style.top = (y(points[i][1]) / H) * box.height + "px";
+    tip.style.opacity = 1;
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.opacity = 0; line.setAttribute("opacity", 0); });
+  hit.addEventListener("click", () => {
+    const i = Math.round(((parseFloat(line.getAttribute("x1")) - L) / (W - L - R)) * (points.length - 1));
+    if (points[i]) { $("date").value = points[i][0]; render(); }
+  });
+}
+
+for (const id of ["pickup", "delivery"]) $(id).addEventListener("change", () => { setDistance(); render(); });
+for (const id of ["distance", "equipment", "weight", "date"]) $(id).addEventListener("input", render);
+setDistance();
+render();
+</script>
+</body>
+</html>
